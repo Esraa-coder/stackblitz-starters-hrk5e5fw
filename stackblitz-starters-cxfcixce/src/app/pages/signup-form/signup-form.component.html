@@ -1,0 +1,31 @@
+<div class="form-wrapper">
+  <h2>Join Us!</h2>
+  
+  <form (ngSubmit)="onSubmitForm()">
+    <div class="input-group">
+      <label for="memberName">Name:</label>
+      <input 
+        type="text" 
+        id="memberName" 
+        [(ngModel)]="memberName" 
+        name="memberName"
+        required>
+    </div>
+    
+    <div class="input-group">
+      <label for="memberPasscode">Passcode:</label>
+      <input 
+        type="password" 
+        id="memberPasscode" 
+        [(ngModel)]="memberPasscode" 
+        name="memberPasscode"
+        required>
+    </div>
+    
+    <button type="submit">Join</button>
+  </form>
+  
+  <div class="error-box" *ngIf="showError">
+    {{ showError }}
+  </div>
+</div>

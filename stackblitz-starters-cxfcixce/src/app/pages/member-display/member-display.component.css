@@ -1,0 +1,122 @@
+.display-wrapper {
+  max-width: 450px;
+  margin: 0 auto;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 30px;
+  box-shadow: 0 15px 35px rgba(255, 20, 147, 0.3), 
+              0 5px 15px rgba(255, 105, 180, 0.2);
+  border: 4px solid #ff69b4;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.display-wrapper:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 45px rgba(255, 20, 147, 0.4), 
+              0 8px 20px rgba(255, 105, 180, 0.3);
+}
+
+h2 {
+  margin-top: 0;
+  margin-bottom: 30px;
+  color: #ff1493;
+  font-size: 2rem;
+  text-align: center;
+  font-weight: 700;
+  font-family: 'Comic Sans MS', cursive;
+  text-shadow: 2px 2px 0px #fff, 3px 3px 5px rgba(255, 20, 147, 0.3);
+}
+
+.empty-message {
+  color: #ff69b4;
+  font-style: italic;
+  text-align: center;
+  padding: 40px;
+  background: linear-gradient(135deg, #ffe6f2 0%, #ffd6e8 100%);
+  border-radius: 20px;
+  border: 3px dashed #ffb3d9;
+  font-family: 'Comic Sans MS', cursive;
+  font-size: 1.1rem;
+}
+
+.member-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.member-item {
+  padding: 18px 25px;
+  margin-bottom: 15px;
+  background: linear-gradient(135deg, #ffe6f2 0%, #ffd6e8 50%, #ffe6f2 100%);
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 3px solid transparent;
+  font-size: 1.2rem;
+  font-weight: 600;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Comic Sans MS', cursive;
+  color: #ff1493;
+  box-shadow: 0 4px 10px rgba(255, 20, 147, 0.2);
+}
+
+.member-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 6px;
+  background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+  transform: scaleY(0);
+  transition: transform 0.3s ease;
+  border-radius: 25px 0 0 25px;
+}
+
+.member-item:hover {
+  background: linear-gradient(135deg, #ffd6e8 0%, #ffb3d9 50%, #ffd6e8 100%);
+  transform: translateX(8px) scale(1.03);
+  border-color: #ff1493;
+  box-shadow: 0 6px 20px rgba(255, 20, 147, 0.4);
+}
+
+.member-item:hover::before {
+  transform: scaleY(1);
+}
+
+.member-item:active {
+  transform: translateX(5px) scale(0.98);
+}
+
+/* Highlight members with weak passcodes */
+.weak-passcode {
+  color: #ff0066;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ffe6f2 0%, #ffcccc 50%, #ffe6f2 100%);
+  border-color: #ff0066;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.weak-passcode::before {
+  background: linear-gradient(135deg, #ff0066 0%, #ff1493 100%);
+}
+
+.weak-passcode:hover {
+  background: linear-gradient(135deg, #ffcccc 0%, #ffb3b3 50%, #ffcccc 100%);
+  border-color: #ff0066;
+  box-shadow: 0 6px 20px rgba(255, 0, 102, 0.5);
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 4px 10px rgba(255, 0, 102, 0.3);
+  }
+  50% {
+    box-shadow: 0 6px 20px rgba(255, 0, 102, 0.5);
+  }
+}
+

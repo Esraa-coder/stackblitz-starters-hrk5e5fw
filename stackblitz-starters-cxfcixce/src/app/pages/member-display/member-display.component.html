@@ -1,0 +1,17 @@
+<div class="display-wrapper">
+  <h2>Members List</h2>
+  
+  <div *ngIf="allMembers.length === 0" class="empty-message">
+    No members yet. Be the first to join!
+  </div>
+  
+  <ul class="member-list" *ngIf="allMembers.length > 0">
+    <li 
+      *ngFor="let member of allMembers" 
+      [class.weak-passcode]="hasShortPasscode(member.passcode)"
+      (click)="removeMember(member.name)"
+      class="member-item">
+      {{ member.name }}
+    </li>
+  </ul>
+</div>
